@@ -1,0 +1,140 @@
+---
+import "../styles/global.css";
+import skullImage from "../assets/skull-sculpture-cropped.jpg";
+---
+
+<div
+  class="flex justify-center gap-2 w-full h-full py-2 px-6 cursor-pointer select-none">
+  <p
+    class="font-body text-6xl text-gold hover:text-green-600/50 mr-auto px-4"
+    id="tracker-minus">
+    –
+  </p>
+  <img
+    class="object-contain opacity-30"
+    id="tracker-skull"
+    src={skullImage.src}
+    alt=""
+    fetchpriority="high"
+  />
+  <img
+    class="object-contain opacity-30"
+    id="tracker-skull"
+    src={skullImage.src}
+    alt=""
+    fetchpriority="high"
+  />
+  <img
+    class="object-contain opacity-30"
+    id="tracker-skull"
+    src={skullImage.src}
+    alt=""
+    fetchpriority="high"
+  />
+  <img
+    class="object-contain opacity-30"
+    id="tracker-skull"
+    src={skullImage.src}
+    alt=""
+    fetchpriority="high"
+  />
+  <img
+    class="object-contain opacity-30"
+    id="tracker-skull"
+    src={skullImage.src}
+    alt=""
+    fetchpriority="high"
+  />
+  <img
+    class="object-contain opacity-30"
+    id="tracker-skull"
+    src={skullImage.src}
+    alt=""
+    fetchpriority="high"
+  />
+  <img
+    class="object-contain opacity-30"
+    id="tracker-skull"
+    src={skullImage.src}
+    alt=""
+    fetchpriority="high"
+  />
+  <img
+    class="object-contain opacity-30"
+    id="tracker-skull"
+    src={skullImage.src}
+    alt=""
+    fetchpriority="high"
+  />
+  <img
+    class="object-contain opacity-30"
+    id="tracker-skull"
+    src={skullImage.src}
+    alt=""
+    fetchpriority="high"
+  />
+  <img
+    class="object-contain opacity-30"
+    id="tracker-skull"
+    src={skullImage.src}
+    alt=""
+    fetchpriority="high"
+  />
+  <img
+    class="object-contain opacity-30"
+    id="tracker-skull"
+    src={skullImage.src}
+    alt=""
+    fetchpriority="high"
+  />
+  <img
+    class="object-contain opacity-30"
+    id="tracker-skull"
+    src={skullImage.src}
+    alt=""
+    fetchpriority="high"
+  />
+  <p
+    class="font-body text-6xl text-gold hover:text-red-fear ml-auto px-4"
+    id="tracker-plus">
+    +
+  </p>
+</div>
+
+<script>
+  const counterMinusElem = document.getElementById(
+    "tracker-minus"
+  ) as HTMLElement;
+  const counterPlusElem = document.getElementById(
+    "tracker-plus"
+  ) as HTMLElement;
+
+  let count: number = 0;
+
+  const skulls = document.querySelectorAll(
+    "#tracker-skull"
+  ) as NodeListOf<HTMLElement>;
+
+  const updateDisplay = () => {
+    skulls.forEach((skull, index) => {
+      if (index < count) {
+        skull.style.opacity = "1";
+      } else {
+        skull.style.opacity = "0.3";
+      }
+    });
+  };
+
+  counterPlusElem.addEventListener("click", () => {
+    if (count < skulls.length) {
+      count++;
+      updateDisplay();
+    }
+  });
+  counterMinusElem.addEventListener("click", () => {
+    if (count > 0) {
+      count--;
+      updateDisplay();
+    }
+  });
+</script>
