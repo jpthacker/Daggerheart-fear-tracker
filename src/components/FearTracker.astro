@@ -4,101 +4,106 @@ import skullImage from "../assets/skull-sculpture-cropped.jpg";
 ---
 
 <div
-  class="flex justify-center gap-2 w-full h-full py-2 px-6 cursor-pointer select-none">
-  <p
-    class="font-body text-6xl text-gold hover:text-green-600/50 mr-auto px-4"
-    id="tracker-minus">
-    –
-  </p>
-  <img
-    class="object-contain opacity-30"
-    id="tracker-skull"
-    src={skullImage.src}
-    alt=""
-    fetchpriority="high"
-  />
-  <img
-    class="object-contain opacity-30"
-    id="tracker-skull"
-    src={skullImage.src}
-    alt=""
-    fetchpriority="high"
-  />
-  <img
-    class="object-contain opacity-30"
-    id="tracker-skull"
-    src={skullImage.src}
-    alt=""
-    fetchpriority="high"
-  />
-  <img
-    class="object-contain opacity-30"
-    id="tracker-skull"
-    src={skullImage.src}
-    alt=""
-    fetchpriority="high"
-  />
-  <img
-    class="object-contain opacity-30"
-    id="tracker-skull"
-    src={skullImage.src}
-    alt=""
-    fetchpriority="high"
-  />
-  <img
-    class="object-contain opacity-30"
-    id="tracker-skull"
-    src={skullImage.src}
-    alt=""
-    fetchpriority="high"
-  />
-  <img
-    class="object-contain opacity-30"
-    id="tracker-skull"
-    src={skullImage.src}
-    alt=""
-    fetchpriority="high"
-  />
-  <img
-    class="object-contain opacity-30"
-    id="tracker-skull"
-    src={skullImage.src}
-    alt=""
-    fetchpriority="high"
-  />
-  <img
-    class="object-contain opacity-30"
-    id="tracker-skull"
-    src={skullImage.src}
-    alt=""
-    fetchpriority="high"
-  />
-  <img
-    class="object-contain opacity-30"
-    id="tracker-skull"
-    src={skullImage.src}
-    alt=""
-    fetchpriority="high"
-  />
-  <img
-    class="object-contain opacity-30"
-    id="tracker-skull"
-    src={skullImage.src}
-    alt=""
-    fetchpriority="high"
-  />
-  <img
-    class="object-contain opacity-30"
-    id="tracker-skull"
-    src={skullImage.src}
-    alt=""
-    fetchpriority="high"
-  />
-  <p
-    class="font-body text-6xl text-gold hover:text-red-fear ml-auto px-4"
-    id="tracker-plus">
-    +
-  </p>
+  class="h-24 -my-12 z-10 bg-[url('../assets/bright-gold.jpeg')] p-1 rounded-full">
+  <div class="h-full w-full bg-black rounded-full">
+    <div
+      class="flex justify-center gap-2 w-full h-full py-2 px-6 cursor-pointer select-none">
+      <p
+        class="font-icon text-6xl text-gold/50 hover:text-gold mr-auto px-4 leadin-16"
+        id="tracker-minus">
+        –
+      </p>
+      <img
+        class="object-contain opacity-30"
+        id="tracker-skull"
+        src={skullImage.src}
+        alt=""
+        fetchpriority="high"
+      />
+      <img
+        class="object-contain opacity-30"
+        id="tracker-skull"
+        src={skullImage.src}
+        alt=""
+        fetchpriority="high"
+      />
+      <img
+        class="object-contain opacity-30"
+        id="tracker-skull"
+        src={skullImage.src}
+        alt=""
+        fetchpriority="high"
+      />
+      <img
+        class="object-contain opacity-30"
+        id="tracker-skull"
+        src={skullImage.src}
+        alt=""
+        fetchpriority="high"
+      />
+      <img
+        class="object-contain opacity-30"
+        id="tracker-skull"
+        src={skullImage.src}
+        alt=""
+        fetchpriority="high"
+      />
+      <img
+        class="object-contain opacity-30"
+        id="tracker-skull"
+        src={skullImage.src}
+        alt=""
+        fetchpriority="high"
+      />
+      <img
+        class="object-contain opacity-30"
+        id="tracker-skull"
+        src={skullImage.src}
+        alt=""
+        fetchpriority="high"
+      />
+      <img
+        class="object-contain opacity-30"
+        id="tracker-skull"
+        src={skullImage.src}
+        alt=""
+        fetchpriority="high"
+      />
+      <img
+        class="object-contain opacity-30"
+        id="tracker-skull"
+        src={skullImage.src}
+        alt=""
+        fetchpriority="high"
+      />
+      <img
+        class="object-contain opacity-30"
+        id="tracker-skull"
+        src={skullImage.src}
+        alt=""
+        fetchpriority="high"
+      />
+      <img
+        class="object-contain opacity-30"
+        id="tracker-skull"
+        src={skullImage.src}
+        alt=""
+        fetchpriority="high"
+      />
+      <img
+        class="object-contain opacity-30"
+        id="tracker-skull"
+        src={skullImage.src}
+        alt=""
+        fetchpriority="high"
+      />
+      <p
+        class="font-icon text-6xl text-gold/50 hover:text-gold ml-auto px-4 leading-16"
+        id="tracker-plus">
+        +
+      </p>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -109,15 +114,21 @@ import skullImage from "../assets/skull-sculpture-cropped.jpg";
     "tracker-plus"
   ) as HTMLElement;
 
-  let count: number = 0;
+  let fearCount: number = Number(localStorage.getItem("fearLevel") || "0");
 
   const skulls = document.querySelectorAll(
     "#tracker-skull"
   ) as NodeListOf<HTMLElement>;
 
   const updateDisplay = () => {
+    localStorage.setItem("fearLevel", fearCount.toString());
+
     skulls.forEach((skull, index) => {
-      if (index < count) {
+      const fearLevel = localStorage.getItem("fearLevel");
+
+      console.log("Fear Level:", fearLevel);
+
+      if (index < Number(fearLevel)) {
         skull.style.opacity = "1";
       } else {
         skull.style.opacity = "0.3";
@@ -125,15 +136,17 @@ import skullImage from "../assets/skull-sculpture-cropped.jpg";
     });
   };
 
+  updateDisplay();
+
   counterPlusElem.addEventListener("click", () => {
-    if (count < skulls.length) {
-      count++;
+    if (fearCount < skulls.length) {
+      fearCount++;
       updateDisplay();
     }
   });
   counterMinusElem.addEventListener("click", () => {
-    if (count > 0) {
-      count--;
+    if (fearCount > 0) {
+      fearCount--;
       updateDisplay();
     }
   });
