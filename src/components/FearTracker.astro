@@ -113,7 +113,7 @@ import skullImage from "../assets/skull-sculpture-cropped.jpg";
 
   skulls.forEach((skull, index) => {
     skull.addEventListener("click", () => {
-      if (skull.style.opacity === "1") {
+      if (skull.style.opacity === "1" && index + 1 === fearCount) {
         fearCount = index;
         skull.style.opacity = "0.3";
       } else {
