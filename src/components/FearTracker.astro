@@ -4,15 +4,10 @@ import skullImage from "../assets/skull-sculpture-cropped.jpg";
 ---
 
 <div
-  class="h-24 -my-12 z-10 bg-[url('../assets/bright-gold.jpeg')] p-1 rounded-full">
+  class="h-24 w-10/12 -my-12 z-10 bg-[url('../assets/bright-gold.jpeg')] p-1 rounded-full">
   <div class="h-full w-full bg-black rounded-full">
     <div
       class="flex justify-center gap-2 w-full h-full py-2 px-6 cursor-pointer select-none">
-      <p
-        class="font-icon text-6xl text-gold/50 hover:text-gold mr-auto px-4 leadin-16"
-        id="tracker-minus">
-        –
-      </p>
       <img
         class="object-contain opacity-30"
         id="tracker-skull"
@@ -98,27 +93,39 @@ import skullImage from "../assets/skull-sculpture-cropped.jpg";
         fetchpriority="high"
       />
       <p
-        class="font-icon text-6xl text-gold/50 hover:text-gold ml-auto px-4 leading-16"
-        id="tracker-plus">
-        +
+        class="font-icon text-5xl text-red-fear hover:text-gold ml-auto px-4 leading-16"
+        id="numerical-fear-tracker">
       </p>
     </div>
   </div>
 </div>
 
 <script>
-  const counterMinusElem = document.getElementById(
-    "tracker-minus"
+  const numericalFearTracker = document.getElementById(
+    "numerical-fear-tracker"
   ) as HTMLElement;
-  const counterPlusElem = document.getElementById(
-    "tracker-plus"
-  ) as HTMLElement;
-
-  let fearCount: number = Number(localStorage.getItem("fearLevel") || "0");
 
   const skulls = document.querySelectorAll(
     "#tracker-skull"
   ) as NodeListOf<HTMLElement>;
+
+  let fearCount: number = Number(localStorage.getItem("fearLevel") || "0");
+
+  skulls.forEach((skull, index) => {
+    skull.addEventListener("click", () => {
+      if (skull.style.opacity === "1") {
+        fearCount = index;
+        skull.style.opacity = "0.3";
+      } else {
+        fearCount = index + 1;
+        skull.style.opacity = "1";
+      }
+
+      localStorage.setItem("fearLevel", fearCount.toString());
+
+      updateDisplay();
+    });
+  });
 
   const updateDisplay = () => {
     localStorage.setItem("fearLevel", fearCount.toString());
@@ -126,28 +133,16 @@ import skullImage from "../assets/skull-sculpture-cropped.jpg";
     skulls.forEach((skull, index) => {
       const fearLevel = localStorage.getItem("fearLevel");
 
-      console.log("Fear Level:", fearLevel);
-
       if (index < Number(fearLevel)) {
         skull.style.opacity = "1";
       } else {
         skull.style.opacity = "0.3";
       }
+
+      numericalFearTracker.innerHTML =
+        fearCount > 0 ? fearCount.toString() : "0";
     });
   };
 
   updateDisplay();
-
-  counterPlusElem.addEventListener("click", () => {
-    if (fearCount < skulls.length) {
-      fearCount++;
-      updateDisplay();
-    }
-  });
-  counterMinusElem.addEventListener("click", () => {
-    if (fearCount > 0) {
-      fearCount--;
-      updateDisplay();
-    }
-  });
 </script>
