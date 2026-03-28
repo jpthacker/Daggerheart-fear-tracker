@@ -1,10 +1,22 @@
 @import url("https://fonts.googleapis.com/css2?family=Merienda:wght@300..900&family=Great+Vibes&family=IM+Fell+Double+Pica+SC&display=swap");
 @import "tailwindcss";
 
+@font-face {
+  font-family: "pentiment-humanist";
+  src: url("../assets/Pentiment_Humanist.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "pentiment-printed";
+  src: url("../assets/Pentiment_Printed.otf") format("opentype");
+  font-display: swap;
+}
+
 @theme {
   --font-icon: "Merienda", serif;
-  --font-body: "IM Fell Double Pica SC", serif;
-  --font-display: "Great Vibes", cursive;
+  --font-body: "pentiment-humanist", serif;
+  --font-display: "pentiment-printed", serif;
   --color-gold: #bea551;
   --color-red-fear: #852f26;
 }
