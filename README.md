@@ -1,43 +1,34 @@
-# Astro Starter Kit: Minimal
+# Daggerheart Session Manager
 
-```sh
-npm create astro@latest -- --template minimal
-```
+A simple Astro/Tailwind app designed as a visual aid during Daggerheart sessions.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## The Problem
 
-## 🚀 Project Structure
+I often play teabletop roleplaying games with my friends online. Recently, I ran a short campaign using [Daggerheart](https://www.daggerheart.com). This game system featues meta currencies such as Hope and Fear, with the Game Master (GM) tracking their Fear with a counter that goes up to 12. The more Fear the GM accumulates, the greater their ability to challenge their players.
 
-Inside of your Astro project, you'll see the following folders and files:
+It's fun to display how much Fear the players have accumulated during the course of a session, so that the tension can build as the Fear count increases. Usually, this is done with physical counters, but owing to Daggerheart being a relatively new game, I couln't find a well made digital equivalent that I could use.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## The Solution
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+As a way to communicate the Fear-level to my players during our online sessions, I had an idea for a display that I could share with them via the screen sharing utility on Discord. The Fear tracker I made (represented by a series of menacing-looking skulls) provides a way for the GM to keep track of the currency – in view of their players – with a simple click.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Presenting this view offered other opportunities to help immerse my players in the session, so I added a session number and title. Taking inspiration from physical 'GM screens', I also included a frame in which I could share an appropriate image, such as a map I'd drawn or some related Daggerheart artwork.
 
-Any static assets, like images, can be placed in the `public/` directory.
+The Daggerheart mechanics also make frequent use of numerical counters to build tension, so I added one of these as well.
 
-## 🧞 Commands
+I styled the view on old leather-bound books with gold trim, to help give it that High Fantasy feel.
 
-All commands are run from the root of the project, from a terminal:
+## Technical Considerations
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+I often work in code that's heavily abstracted in my day job, so I wanted to go back to basics in this project while still making use of the convenience of the Astro's layouts and components.
 
-## 👀 Want to learn more?
+Future iterations will like require a refactor using a library such as React, so that it's easier to add interactivity and persistence.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Ongoing Developments
+
+I was working at pace to get this ready for the next session we were due to play, so the M.V.P. is run directly from the terminal and shared via localhost on the browser, with the image being manually selected in code. There's also currently no persistence for this app, so the GM needs to make a note of their Fear and the progress of the counters between sessions.
+
+As such, I've planned the following improvements:
+
+- Introduce a form prior to loading the view, via which the GM can select their image, the session information and the counters;
+- Create a persistence layer so that progress can be tracked session to session.
