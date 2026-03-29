@@ -1,6 +1,6 @@
 # Daggerheart Session Manager
 
-A simple Astro/Tailwind app designed as a visual aid during Daggerheart sessions.
+> A simple Astro/Tailwind app designed to be a visual aid during online Daggerheart sessions.
 
 ## The Problem
 
@@ -17,6 +17,10 @@ Presenting this view offered other opportunities to help immerse my players in t
 The Daggerheart mechanics also make frequent use of numerical counters to build tension, so I added one of these as well.
 
 I styled the view on old leather-bound books with gold trim, to help give it that High Fantasy feel.
+
+<p align="center">
+  <img src="./mvp-demo.gif" alt="mvp demo gif">
+</p>
 
 ## Technical Considerations
 
